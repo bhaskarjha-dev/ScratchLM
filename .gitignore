@@ -1,0 +1,33 @@
+# Private planning documents - never commit
+.spec/
+CONTRACT.md
+
+# Environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.mypy_cache/
+
+# Data shards, model checkpoints, and binary logs
+data/shards/
+data/raw/
+data/cache/
+checkpoints/
+mlflow.db
+mlflow.db-*
+mlruns/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.eval
+*.ncu-rep
+logs/
+tmp/
+*.egg-info/
+dist/
+build/
