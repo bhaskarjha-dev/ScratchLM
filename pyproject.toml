@@ -1,0 +1,87 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "scratchlm"
+version = "0.1.0"
+description = "From-scratch language model (byte-level BPE, modern decoder, nanochat 12L bpb parity), 2-GPU DDP/FSDP2 scaling, and raw PyTorch SFT + Dr. GRPO on Qwen3-0.6B"
+readme = "README.md"
+requires-python = ">=3.13,<3.15"
+authors = [
+  { name = "Bhaskar Jha" },
+]
+dependencies = [
+  "accelerate>=1.12.0",
+  "datasets>=4.0.0",
+  "huggingface-hub>=1.0.0",
+  "inspect-ai>=0.3.280",
+  "jsonschema>=4.25.0",
+  "matplotlib>=3.10.0",
+  "mlflow>=3.18.0",
+  "numpy>=2.2.0",
+  "peft>=0.20.0",
+  "pyarrow>=19.0.0",
+  "pydantic>=2.14.0",
+  "pyyaml>=6.0.3",
+  "regex>=2024.11.6",
+  "rich>=14.0.0",
+  "safetensors>=0.7.0",
+  "scipy>=1.18.0",
+  "statsmodels>=0.15.0",
+  "torch>=2.15.0",
+  "transformers>=5.24.0",
+  "typer>=0.24.0",
+]
+
+[project.scripts]
+scratchlm = "scratchlm.tasks:main"
+
+[dependency-groups]
+dev = [
+  "hypothesis>=6.150.0",
+  "pyrefly>=1.5.0",
+  "pytest>=9.2.0",
+  "ruff>=0.17.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scratchlm"]
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cu132", marker = "sys_platform == 'win32'" },
+]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501", "B008"]
+
+[tool.pyrefly]
+project-includes = ["src", "tests", "scripts"]
+search-path = ["src"]
+python-version = "3.14"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+  "unit: fast offline unit tests",
+  "property: Hypothesis property-based tests",
+  "planted_bug: deterministic fault-injection regression tests",
+  "reward_gaming: RL reward-gaming exploit blocker tests",
+  "distributed: 2-rank CPU gloo DDP/FSDP2/DCP tests",
+  "contract: JSON Schema contract validation tests",
+  "integration: offline end-to-end pipeline integration tests",
+  "gpu: tests requiring a CUDA GPU",
+]
