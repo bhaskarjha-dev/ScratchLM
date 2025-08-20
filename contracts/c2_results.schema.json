@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scratchlm.local/contracts/c2_results.schema.json",
+  "title": "RunResults",
+  "description": "Canonical Contract C2 evaluation and benchmark results envelope.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "suite",
+    "suite_kind",
+    "measurement_kind",
+    "dataset_version",
+    "dataset_sha256",
+    "commit_sha",
+    "timestamp",
+    "inspect_version",
+    "holdout_version",
+    "metrics"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$", "default": "1.0.0" },
+    "suite": { "type": "string", "minLength": 1 },
+    "suite_kind": { "type": "string", "enum": ["offline", "online", "agent"] },
+    "measurement_kind": { "type": "string", "enum": ["measured", "modelled"] },
+    "dataset_version": { "type": "string", "minLength": 1 },
+    "dataset_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "commit_sha": { "type": "string", "minLength": 1 },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "inspect_version": { "type": "string", "minLength": 1 },
+    "holdout_version": { "type": "string", "minLength": 1 },
+    "log_uri": { "type": ["string", "null"], "default": null },
+    "log_sha256": { "type": ["string", "null"], "default": null },
+    "price_table_date": { "type": ["string", "null"], "default": null },
+    "model_aliases": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "models": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "environment": {
+      "type": ["object", "null"],
+      "additionalProperties": true,
+      "default": null
+    },
+    "run_config": {
+      "type": ["object", "null"],
+      "additionalProperties": true,
+      "default": null
+    },
+    "compute": {
+      "type": ["object", "null"],
+      "additionalProperties": true,
+      "default": null
+    },
+    "derived_from": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "object",
+        "additionalProperties": { "type": "string" }
+      },
+      "default": null
+    },
+    "metrics": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/MetricResult" }
+    },
+    "comparisons": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ComparisonResult" }
+    }
+  },
+  "$defs": {
+    "MetricResult": {
+      "type": "object",
+      "required": ["name", "role", "value", "ci_low", "ci_high", "ci_method", "resamples", "n"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "enum": ["gated", "warn", "invariant", "budget"] },
+        "value": { "type": "number" },
+        "ci_low": { "type": "number" },
+        "ci_high": { "type": "number" },
+        "ci_method": { "type": "string", "minLength": 1 },
+        "resamples": { "type": "integer", "minimum": 0 },
+        "n": { "type": "integer", "minimum": 1 },
+        "epochs": { "type": "integer", "minimum": 1, "default": 1 },
+        "seeds": { "type": "array", "items": { "type": "integer" } },
+        "is_judged": { "type": "boolean", "default": false }
+      }
+    },
+    "ComparisonResult": {
+      "type": "object",
+      "required": [
+        "base_commit",
+        "metric",
+        "base_value",
+        "head_value",
+        "delta",
+        "paired_ci_low",
+        "paired_ci_high",
+        "effect_size_points",
+        "test_name",
+        "p_value",
+        "holm_alpha",
+        "mde_80",
+        "decision",
+        "reason"
+      ],
+      "properties": {
+        "base_commit": { "type": "string", "minLength": 1 },
+        "metric": { "type": "string", "minLength": 1 },
+        "base_value": { "type": "number" },
+        "head_value": { "type": "number" },
+        "delta": { "type": "number" },
+        "paired_ci_low": { "type": "number" },
+        "paired_ci_high": { "type": "number" },
+        "effect_size_points": { "type": "number" },
+        "cohens_dz": { "type": ["number", "null"], "default": null },
+        "test_name": { "type": "string", "minLength": 1 },
+        "p_value": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "per_seed_mcnemar_p_values": { "type": "array", "items": { "type": "number" } },
+        "holm_alpha": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "mde_80": { "type": "number", "minimum": 0.0 },
+        "decision": { "type": "string", "enum": ["pass", "block", "warn", "incomparable"] },
+        "reason": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+title = "ScratchLM Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore lockfile and synthetic test fixtures"
+paths = [
+  '''uv\.lock$''',
+  '''\.spec/.*''',
+  '''tests/fixtures/.*''',
+]
