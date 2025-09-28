@@ -1,0 +1,32 @@
+table_date: "2026-11-28"
+currency: "INR"
+usd_to_inr: 86.0
+source: "Public cloud GPU list-equivalent reference rates (2026-11-28) for deterministic counterfactual accounting; actual local and free-tier notebook execution incurs 0.0 INR out-of-pocket cash spend."
+hardware:
+  cpu_ci:
+    label: "Local CPU / GitHub Actions"
+    list_rate_usd_per_hour: 0.0
+    list_rate_inr_per_hour: 0.0
+    peak_fp16_tflops: 0.0
+    vram_gb: 0.0
+  rtx_3500_ada_12gb:
+    label: "NVIDIA RTX 3500 Ada Generation Laptop GPU (12 GB, SM 8.9)"
+    list_rate_usd_per_hour: 0.45
+    list_rate_inr_per_hour: 38.70
+    peak_bf16_tflops: 91.8
+    vram_gb: 12.0
+    notes: "Local workstation GPU; 0.0 INR cash spend, list-equivalent anchored to workstation Ada-class cloud rental."
+  kaggle_2x_t4:
+    label: "Kaggle Free Tier 2x NVIDIA T4 (32 GB total, SM 7.5)"
+    list_rate_usd_per_hour: 0.70
+    list_rate_inr_per_hour: 60.20
+    peak_fp16_tflops: 130.0
+    vram_gb: 32.0
+    notes: "Free tier (~30 h/wk, 0.0 INR cash spend); list-equivalent anchored to 2x T4 GPU-hour rate."
+  colab_t4:
+    label: "Google Colab Free Tier 1x NVIDIA T4 (16 GB, SM 7.5)"
+    list_rate_usd_per_hour: 0.35
+    list_rate_inr_per_hour: 30.10
+    peak_fp16_tflops: 65.0
+    vram_gb: 16.0
+    notes: "Free tier (0.0 INR cash spend)."
