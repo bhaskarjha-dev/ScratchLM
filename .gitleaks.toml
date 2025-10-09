@@ -4,9 +4,12 @@ title = "ScratchLM Gitleaks Configuration"
 useDefault = true
 
 [allowlist]
-description = "Ignore lockfile and synthetic test fixtures"
+description = "Ignore lockfile, synthetic test fixtures, and non-secret hardware identifier keys"
 paths = [
   '''uv\.lock$''',
   '''\.spec/.*''',
   '''tests/fixtures/.*''',
+]
+regexes = [
+  '''^rtx_3500_ada_12gb$''',
 ]
