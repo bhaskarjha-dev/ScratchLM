@@ -1,0 +1,75 @@
+{
+  "run_name": "nanochat-ref-12l-tinystories-s42",
+  "timestamp": "2026-11-28T14:08:27.580381+00:00",
+  "arm": "nanochat_12l_ref",
+  "seed": 42,
+  "measurement_kind": "measured",
+  "hardware": "rtx_3500_ada_12gb",
+  "precision": "bf16",
+  "steps": 160,
+  "tokens_processed": 655360,
+  "tokens_per_sec": 14438.54,
+  "peak_vram_gb": 2.8239,
+  "elapsed_seconds": 45.39,
+  "gpu_hours": 0.012608,
+  "final_train_loss": 3.570514,
+  "val_loss_nats": 3.682565,
+  "val_ppl": 39.7482,
+  "val_bpb": 1.271022,
+  "bpb_curve": [
+    {
+      "step": 40,
+      "val_loss_nats": 4.52498152256012,
+      "val_ppl": 92.29422045199273,
+      "val_bpb": 1.5617791951163782,
+      "eval_tokens": 40960.0,
+      "eval_bytes": 171211.0
+    },
+    {
+      "step": 80,
+      "val_loss_nats": 4.031217908859253,
+      "val_ppl": 56.32947365227076,
+      "val_bpb": 1.3913586673553728,
+      "eval_tokens": 40960.0,
+      "eval_bytes": 171211.0
+    },
+    {
+      "step": 120,
+      "val_loss_nats": 3.79849259853363,
+      "val_ppl": 44.63385262307673,
+      "val_bpb": 1.3110344613820586,
+      "eval_tokens": 40960.0,
+      "eval_bytes": 171211.0
+    },
+    {
+      "step": 160,
+      "val_loss_nats": 3.682564604282379,
+      "val_ppl": 39.748201877157,
+      "val_bpb": 1.2710223798629412,
+      "eval_tokens": 40960.0,
+      "eval_bytes": 171211.0
+    }
+  ],
+  "model_cfg": {
+    "vocab_size": 6363,
+    "sequence_len": 512,
+    "n_layer": 12,
+    "n_head": 6,
+    "n_kv_head": 2,
+    "n_embd": 768,
+    "head_dim": 128,
+    "mlp_type": "relu2",
+    "norm_type": "rmsnorm",
+    "learnable_norm": false,
+    "use_rope": true,
+    "rope_theta": 10000.0,
+    "qk_norm": true,
+    "softcap": 15.0,
+    "tie_word_embeddings": false,
+    "window_pattern": "L",
+    "window_size": null,
+    "dropout": 0.0,
+    "rms_norm_eps": 1e-06
+  },
+  "incidents_count": 28
+}

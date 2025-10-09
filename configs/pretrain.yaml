@@ -1,0 +1,46 @@
+tokenizer:
+  vocab_size: 32768
+  smoke_vocab_size: 2048
+  special_tokens:
+    - "<|bos|>"
+    - "<|eos|>"
+    - "<|pad|>"
+  max_train_chars: 12000000
+
+datasets:
+  primary:
+    name: "fineweb_edu"
+    hf_repo: "HuggingFaceFW/fineweb-edu"
+    hf_config: "sample-10BT"
+    split_ratios:
+      tokenizer: 0.10
+      train: 0.85
+      val: 0.05
+    target_train_tokens: 60000000
+    target_val_tokens: 2000000
+  smoke:
+    name: "tinystories"
+    hf_repo: "roneneldan/TinyStories"
+    target_train_tokens: 4000000
+    target_val_tokens: 500000
+
+training:
+  seeds: [42, 1337, 2026]
+  micro_batch_size: 8
+  grad_accum_steps: 4
+  seq_len: 1024
+  learning_rate: 6.0e-4
+  min_lr_ratio: 0.1
+  weight_decay: 0.1
+  warmup_steps: 100
+  max_steps: 1200
+  eval_interval: 200
+  eval_steps: 40
+  grad_clip: 1.0
+  bpb_parity_tolerance: 0.08
+  ablation_steps: 600
+  ablation_arms:
+    - baseline
+    - no_rope
+    - layernorm
+    - mha

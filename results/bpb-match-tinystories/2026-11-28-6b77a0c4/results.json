@@ -1,0 +1,46 @@
+{
+  "timestamp": "2026-11-28T14:08:28.623822+00:00",
+  "commit_sha": "6b77a0c420c7",
+  "measurement_kind": "measured",
+  "hardware": "rtx_3500_ada_12gb",
+  "dataset_profile": "tinystories",
+  "n_seeds": 1,
+  "seeds": [
+    42
+  ],
+  "scratch_bpb_per_seed": [
+    1.27097
+  ],
+  "ref_bpb_per_seed": [
+    1.271022
+  ],
+  "scratch_bpb_mean": 1.27097,
+  "ref_bpb_mean": 1.271022,
+  "bpb_delta": -5.2e-05,
+  "bpb_delta_ci95": [
+    -5.2e-05,
+    -5.2e-05
+  ],
+  "total_gpu_hours": 0.030141,
+  "model_config": {
+    "vocab_size": 6363,
+    "sequence_len": 512,
+    "n_layer": 12,
+    "n_head": 6,
+    "n_kv_head": 2,
+    "n_embd": 768,
+    "head_dim": 128,
+    "mlp_type": "relu2",
+    "norm_type": "rmsnorm",
+    "learnable_norm": false,
+    "use_rope": true,
+    "rope_theta": 10000.0,
+    "qk_norm": true,
+    "softcap": 15.0,
+    "tie_word_embeddings": false,
+    "window_pattern": "L",
+    "window_size": null,
+    "dropout": 0.0,
+    "rms_norm_eps": 1e-06
+  }
+}
