@@ -1,0 +1,75 @@
+{
+  "run_name": "scratchlm-12l-fineweb_edu-s2026",
+  "timestamp": "2026-11-28T14:05:08.722614+00:00",
+  "arm": "scratchlm_12l",
+  "seed": 2026,
+  "measurement_kind": "measured",
+  "hardware": "rtx_3500_ada_12gb",
+  "precision": "bf16",
+  "steps": 240,
+  "tokens_processed": 983040,
+  "tokens_per_sec": 7820.21,
+  "peak_vram_gb": 4.4735,
+  "elapsed_seconds": 125.705,
+  "gpu_hours": 0.034918,
+  "final_train_loss": 6.182768,
+  "val_loss_nats": 6.436524,
+  "val_ppl": 624.2329,
+  "val_bpb": 2.069775,
+  "bpb_curve": [
+    {
+      "step": 60,
+      "val_loss_nats": 7.1910346984863285,
+      "val_ppl": 1327.4760326953474,
+      "val_bpb": 2.312400594395557,
+      "eval_tokens": 40960.0,
+      "eval_bytes": 183765.0
+    },
+    {
+      "step": 120,
+      "val_loss_nats": 6.733438086509705,
+      "val_ppl": 840.0304040749996,
+      "val_bpb": 2.16525255216029,
+      "eval_tokens": 40960.0,
+      "eval_bytes": 183765.0
+    },
+    {
+      "step": 180,
+      "val_loss_nats": 6.525354290008545,
+      "val_ppl": 682.2214350771163,
+      "val_bpb": 2.098339636997379,
+      "eval_tokens": 40960.0,
+      "eval_bytes": 183765.0
+    },
+    {
+      "step": 240,
+      "val_loss_nats": 6.4365235567092896,
+      "val_ppl": 624.2329129815752,
+      "val_bpb": 2.069774590506221,
+      "eval_tokens": 40960.0,
+      "eval_bytes": 183765.0
+    }
+  ],
+  "model_cfg": {
+    "vocab_size": 32768,
+    "sequence_len": 512,
+    "n_layer": 12,
+    "n_head": 6,
+    "n_kv_head": 2,
+    "n_embd": 768,
+    "head_dim": 128,
+    "mlp_type": "relu2",
+    "norm_type": "rmsnorm",
+    "learnable_norm": false,
+    "use_rope": true,
+    "rope_theta": 10000.0,
+    "qk_norm": true,
+    "softcap": 15.0,
+    "tie_word_embeddings": false,
+    "window_pattern": "L",
+    "window_size": null,
+    "dropout": 0.0,
+    "rms_norm_eps": 1e-06
+  },
+  "incidents_count": 50
+}
