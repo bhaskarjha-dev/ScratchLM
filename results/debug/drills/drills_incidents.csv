@@ -1,0 +1,7 @@
+timestamp,kind,origin,step,metric_name,metric_value,threshold,action_taken,resolved
+2026-11-28T17:59:11.727425+00:00,loss_spike,induced,26,step_loss,7.892155,1.676251,clipped_gradients_and_recorded_spike_window,True
+2026-11-28T17:59:11.735325+00:00,loss_spike,induced,27,step_loss,10.0595,3.481665,clipped_gradients_and_recorded_spike_window,True
+2026-11-28T17:59:11.743193+00:00,loss_spike,measured,28,step_loss,10.651704,5.648373,clipped_gradients_and_recorded_spike_window,True
+2026-11-28T17:59:11.746332+00:00,nan_inf,induced,29,loss_or_grad_norm,nan,1000000.0,skipped_optimizer_step_and_halved_scaler_or_lr,True
+2026-11-28T17:59:11.759061+00:00,loss_spike,measured,30,step_loss,9.389478,7.746462,clipped_gradients_and_recorded_spike_window,True
+2026-11-28T17:59:11.759061+00:00,throughput_bottleneck,measured,30,tokens_per_sec,20304.09,20809.73,flagged_dataloader_or_host_sync_stall,True

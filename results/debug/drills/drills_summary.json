@@ -1,0 +1,75 @@
+{
+  "timestamp": "2026-11-28T17:59:11.759862+00:00",
+  "device": "cuda",
+  "total_steps": 30,
+  "incidents": [
+    {
+      "timestamp": "2026-11-28T17:59:11.727425+00:00",
+      "kind": "loss_spike",
+      "origin": "induced",
+      "step": 26,
+      "metric_name": "step_loss",
+      "metric_value": 7.892155,
+      "threshold": 1.676251,
+      "action_taken": "clipped_gradients_and_recorded_spike_window",
+      "resolved": true
+    },
+    {
+      "timestamp": "2026-11-28T17:59:11.735325+00:00",
+      "kind": "loss_spike",
+      "origin": "induced",
+      "step": 27,
+      "metric_name": "step_loss",
+      "metric_value": 10.0595,
+      "threshold": 3.481665,
+      "action_taken": "clipped_gradients_and_recorded_spike_window",
+      "resolved": true
+    },
+    {
+      "timestamp": "2026-11-28T17:59:11.743193+00:00",
+      "kind": "loss_spike",
+      "origin": "measured",
+      "step": 28,
+      "metric_name": "step_loss",
+      "metric_value": 10.651704,
+      "threshold": 5.648373,
+      "action_taken": "clipped_gradients_and_recorded_spike_window",
+      "resolved": true
+    },
+    {
+      "timestamp": "2026-11-28T17:59:11.746332+00:00",
+      "kind": "nan_inf",
+      "origin": "induced",
+      "step": 29,
+      "metric_name": "loss_or_grad_norm",
+      "metric_value": NaN,
+      "threshold": 1000000.0,
+      "action_taken": "skipped_optimizer_step_and_halved_scaler_or_lr",
+      "resolved": true
+    },
+    {
+      "timestamp": "2026-11-28T17:59:11.759061+00:00",
+      "kind": "loss_spike",
+      "origin": "measured",
+      "step": 30,
+      "metric_name": "step_loss",
+      "metric_value": 9.389478,
+      "threshold": 7.746462,
+      "action_taken": "clipped_gradients_and_recorded_spike_window",
+      "resolved": true
+    },
+    {
+      "timestamp": "2026-11-28T17:59:11.759061+00:00",
+      "kind": "throughput_bottleneck",
+      "origin": "measured",
+      "step": 30,
+      "metric_name": "tokens_per_sec",
+      "metric_value": 20304.09,
+      "threshold": 20809.73,
+      "action_taken": "flagged_dataloader_or_host_sync_stall",
+      "resolved": true
+    }
+  ],
+  "steps_csv": "results/debug/drills/drills_steps.csv",
+  "incidents_csv": "results/debug/drills/drills_incidents.csv"
+}
