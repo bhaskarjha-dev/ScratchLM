@@ -1,0 +1,2 @@
+timestamp,kind,origin,step,metric_name,metric_value,threshold,action_taken,resolved
+2026-11-28T17:01:58.657941+00:00,nccl_hang,induced,1,collective_wait_seconds,0.25,0.25,simulated_single_rank_collective_skew_drill,True

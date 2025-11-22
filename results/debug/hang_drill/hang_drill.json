@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-11-28T17:01:58.658818+00:00",
+  "origin": "induced",
+  "rank": 0,
+  "world_size": 1,
+  "elapsed_seconds": 0.0,
+  "flight_recorder_env": {
+    "TORCH_NCCL_TRACE_BUFFER_SIZE": "1048576",
+    "TORCH_NCCL_DUMP_ON_TIMEOUT": "1",
+    "trace_dir": "D:\\dev\\pro\\career-projects\\scratchlm\\results\\debug\\hang_drill\\flight_recorder"
+  },
+  "caught_error": null,
+  "incidents": [
+    {
+      "timestamp": "2026-11-28T17:01:58.657941+00:00",
+      "kind": "nccl_hang",
+      "origin": "induced",
+      "step": 1,
+      "metric_name": "collective_wait_seconds",
+      "metric_value": 0.25,
+      "threshold": 0.25,
+      "action_taken": "simulated_single_rank_collective_skew_drill",
+      "resolved": true
+    }
+  ]
+}
