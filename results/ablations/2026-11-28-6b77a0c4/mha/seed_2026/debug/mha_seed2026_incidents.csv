@@ -1,0 +1,5 @@
+timestamp,kind,origin,step,metric_name,metric_value,threshold,action_taken,resolved
+2026-11-28T14:28:20.170678+00:00,throughput_bottleneck,measured,15,tokens_per_sec,7659.58,9675.5,flagged_dataloader_or_host_sync_stall,True
+2026-11-28T14:28:20.641467+00:00,throughput_bottleneck,measured,16,tokens_per_sec,8702.13,9675.5,flagged_dataloader_or_host_sync_stall,True
+2026-11-28T14:28:21.535026+00:00,throughput_bottleneck,measured,18,tokens_per_sec,8558.48,9349.8,flagged_dataloader_or_host_sync_stall,True
+2026-11-28T14:28:21.978427+00:00,throughput_bottleneck,measured,19,tokens_per_sec,9240.01,9349.8,flagged_dataloader_or_host_sync_stall,True

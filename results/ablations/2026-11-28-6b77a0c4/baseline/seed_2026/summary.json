@@ -1,0 +1,83 @@
+{
+  "run_name": "ablation-baseline-s2026",
+  "timestamp": "2026-11-28T14:22:27.078593+00:00",
+  "arm": "baseline",
+  "seed": 2026,
+  "measurement_kind": "measured",
+  "hardware": "rtx_3500_ada_12gb",
+  "precision": "bf16",
+  "steps": 150,
+  "tokens_processed": 614400,
+  "tokens_per_sec": 931.52,
+  "peak_vram_gb": 4.4745,
+  "elapsed_seconds": 659.565,
+  "gpu_hours": 0.183212,
+  "final_train_loss": 6.696637,
+  "val_loss_nats": 6.742538,
+  "val_ppl": 847.7097,
+  "val_bpb": 2.168179,
+  "bpb_curve": [
+    {
+      "step": 37,
+      "val_loss_nats": 7.558693933486938,
+      "val_ppl": 1917.3397041712374,
+      "val_bpb": 2.4306277298771013,
+      "eval_tokens": 40960.0,
+      "eval_bytes": 183765.0
+    },
+    {
+      "step": 74,
+      "val_loss_nats": 7.055085015296936,
+      "val_ppl": 1158.7359773753979,
+      "val_bpb": 2.268683641078504,
+      "eval_tokens": 40960.0,
+      "eval_bytes": 183765.0
+    },
+    {
+      "step": 111,
+      "val_loss_nats": 6.8387757539749146,
+      "val_ppl": 933.345790130874,
+      "val_bpb": 2.199125686566117,
+      "eval_tokens": 40960.0,
+      "eval_bytes": 183765.0
+    },
+    {
+      "step": 148,
+      "val_loss_nats": 6.746273231506348,
+      "val_ppl": 850.8818068044948,
+      "val_bpb": 2.169379913265311,
+      "eval_tokens": 40960.0,
+      "eval_bytes": 183765.0
+    },
+    {
+      "step": 150,
+      "val_loss_nats": 6.742538213729858,
+      "val_ppl": 847.7096758009284,
+      "val_bpb": 2.16817885421212,
+      "eval_tokens": 40960.0,
+      "eval_bytes": 183765.0
+    }
+  ],
+  "model_cfg": {
+    "vocab_size": 32768,
+    "sequence_len": 512,
+    "n_layer": 12,
+    "n_head": 6,
+    "n_kv_head": 2,
+    "n_embd": 768,
+    "head_dim": 128,
+    "mlp_type": "relu2",
+    "norm_type": "rmsnorm",
+    "learnable_norm": false,
+    "use_rope": true,
+    "rope_theta": 10000.0,
+    "qk_norm": true,
+    "softcap": 15.0,
+    "tie_word_embeddings": false,
+    "window_pattern": "L",
+    "window_size": null,
+    "dropout": 0.0,
+    "rms_norm_eps": 1e-06
+  },
+  "incidents_count": 4
+}
