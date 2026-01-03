@@ -210,7 +210,7 @@ class PackedShardBatcher:
         self._arrays: list[np.memmap] = [
             np.memmap(self.shard_dir / s.filename, dtype=np.uint16, mode="r") for s in split_shards
         ]
-        total_bytes = sum(int(a.nbytes) for a in self._arrays)
+        total_bytes = sum(a.nbytes for a in self._arrays)
         if total_bytes <= 256 * 1024 * 1024:
             self._data: np.ndarray = np.concatenate([np.asarray(a) for a in self._arrays], axis=0)
         else:
