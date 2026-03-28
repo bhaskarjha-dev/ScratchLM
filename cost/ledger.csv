@@ -1,0 +1,31 @@
+﻿run_id,timestamp,stage,arm,seed,hardware,measurement_kind,gpu_hours,list_cost_inr,cash_spent_inr,tokens_processed,notes
+scratchlm-12l-fineweb_edu-s42,2026-11-28T13:54:47.960214+00:00,bpb-match,scratchlm_12l,42,rtx_3500_ada_12gb,measured,0.035019,1.3552,0.0,983040,precision=bf16; val_bpb=2.0666
+nanochat-ref-12l-fineweb_edu-s42,2026-11-28T13:56:36.498731+00:00,bpb-match-ref,nanochat_12l_ref,42,rtx_3500_ada_12gb,measured,0.029400,1.1378,0.0,983040,precision=bf16; val_bpb=2.0666
+scratchlm-12l-fineweb_edu-s1337,2026-11-28T14:00:00.520993+00:00,bpb-match,scratchlm_12l,1337,rtx_3500_ada_12gb,measured,0.055531,2.1490,0.0,983040,precision=bf16; val_bpb=2.0683
+nanochat-ref-12l-fineweb_edu-s1337,2026-11-28T14:02:59.178552+00:00,bpb-match-ref,nanochat_12l_ref,1337,rtx_3500_ada_12gb,measured,0.048677,1.8838,0.0,983040,precision=bf16; val_bpb=2.0683
+scratchlm-12l-fineweb_edu-s2026,2026-11-28T14:05:08.727997+00:00,bpb-match,scratchlm_12l,2026,rtx_3500_ada_12gb,measured,0.034918,1.3513,0.0,983040,precision=bf16; val_bpb=2.0698
+nanochat-ref-12l-fineweb_edu-s2026,2026-11-28T14:06:11.090498+00:00,bpb-match-ref,nanochat_12l_ref,2026,rtx_3500_ada_12gb,measured,0.016682,0.6456,0.0,983040,precision=bf16; val_bpb=2.0698
+scratchlm-12l-tinystories-s42,2026-11-28T14:07:40.408912+00:00,bpb-match,scratchlm_12l,42,rtx_3500_ada_12gb,measured,0.017533,0.6785,0.0,655360,precision=bf16; val_bpb=1.2710
+nanochat-ref-12l-tinystories-s42,2026-11-28T14:08:27.585641+00:00,bpb-match-ref,nanochat_12l_ref,42,rtx_3500_ada_12gb,measured,0.012608,0.4879,0.0,655360,precision=bf16; val_bpb=1.2710
+ablation-baseline-s42,2026-11-28T14:10:13.116482+00:00,ablation,baseline,42,rtx_3500_ada_12gb,measured,0.017067,0.6605,0.0,614400,precision=bf16; val_bpb=2.1515
+ablation-baseline-s1337,2026-11-28T14:11:24.496262+00:00,ablation,baseline,1337,rtx_3500_ada_12gb,measured,0.018749,0.7256,0.0,614400,precision=bf16; val_bpb=2.1610
+ablation-baseline-s2026,2026-11-28T14:22:27.080258+00:00,ablation,baseline,2026,rtx_3500_ada_12gb,measured,0.183212,7.0903,0.0,614400,precision=bf16; val_bpb=2.1682
+ablation-no_rope-s42,2026-11-28T14:22:57.023168+00:00,ablation,no_rope,42,rtx_3500_ada_12gb,measured,0.007833,0.3031,0.0,614400,precision=bf16; val_bpb=2.1774
+ablation-no_rope-s1337,2026-11-28T14:23:32.801877+00:00,ablation,no_rope,1337,rtx_3500_ada_12gb,measured,0.009176,0.3551,0.0,614400,precision=bf16; val_bpb=2.1829
+ablation-no_rope-s2026,2026-11-28T14:24:17.665661+00:00,ablation,no_rope,2026,rtx_3500_ada_12gb,measured,0.011723,0.4537,0.0,614400,precision=bf16; val_bpb=2.1814
+ablation-layernorm-s42,2026-11-28T14:25:00.244833+00:00,ablation,layernorm,42,rtx_3500_ada_12gb,measured,0.010864,0.4204,0.0,614400,precision=bf16; val_bpb=2.1502
+ablation-layernorm-s1337,2026-11-28T14:25:53.575608+00:00,ablation,layernorm,1337,rtx_3500_ada_12gb,measured,0.014106,0.5459,0.0,614400,precision=bf16; val_bpb=2.1602
+ablation-layernorm-s2026,2026-11-28T14:26:46.970733+00:00,ablation,layernorm,2026,rtx_3500_ada_12gb,measured,0.013819,0.5348,0.0,614400,precision=bf16; val_bpb=2.1649
+ablation-mha-s42,2026-11-28T14:27:26.490277+00:00,ablation,mha,42,rtx_3500_ada_12gb,measured,0.010251,0.3967,0.0,614400,precision=bf16; val_bpb=2.1633
+ablation-mha-s1337,2026-11-28T14:28:12.538738+00:00,ablation,mha,1337,rtx_3500_ada_12gb,measured,0.012025,0.4654,0.0,614400,precision=bf16; val_bpb=2.1614
+ablation-mha-s2026,2026-11-28T14:28:57.916316+00:00,ablation,mha,2026,rtx_3500_ada_12gb,measured,0.011563,0.4475,0.0,614400,precision=bf16; val_bpb=2.1683
+sft-s42,2026-11-28T14:46:26.478103+00:00,sft,sft,42,rtx_3500_ada_12gb,measured,0.120082,4.6472,0.0,140493,steps=32; final_loss=0.0012; lora=True
+sft-s42,2026-11-28T14:52:17.646633+00:00,sft,sft,42,rtx_3500_ada_12gb,measured,0.026340,1.0193,0.0,36065,steps=8; final_loss=0.2493; lora=True
+sft-s42,2026-11-28T15:01:59.127194+00:00,sft,sft,42,rtx_3500_ada_12gb,measured,0.088008,3.4059,0.0,63553,steps=14; final_loss=0.0277; lora=True
+sft-s42,2026-11-28T15:09:28.118825+00:00,sft,sft,42,rtx_3500_ada_12gb,measured,0.067552,2.6142,0.0,90905,steps=20; final_loss=0.0051; lora=True
+dr-grpo-s42,2026-11-28T15:42:15.107131+00:00,dr_grpo,sft_plus_dr_grpo,42,rtx_3500_ada_12gb,measured,0.499967,19.3487,0.0,56754,r_start=0.231; r_end=-0.017; lora=True
+dr-grpo-s1337,2026-11-28T15:57:15.088749+00:00,dr_grpo,sft_plus_dr_grpo,1337,rtx_3500_ada_12gb,measured,0.248711,9.6251,0.0,54062,r_start=0.159; r_end=0.142; lora=True
+dr-grpo-s2026,2026-11-28T16:03:51.407262+00:00,dr_grpo,sft_plus_dr_grpo,2026,rtx_3500_ada_12gb,measured,0.109232,4.2273,0.0,54668,r_start=0.428; r_end=0.233; lora=True
+sft_same_compute_control-s42,2026-11-28T16:04:58.130872+00:00,sft_control,sft_same_compute_control,42,rtx_3500_ada_12gb,measured,0.008970,0.3471,0.0,41588,steps=9; final_loss=0.0212; lora=True
+sft_same_compute_control-s1337,2026-11-28T16:05:25.326991+00:00,sft_control,sft_same_compute_control,1337,rtx_3500_ada_12gb,measured,0.006688,0.2588,0.0,36653,steps=8; final_loss=0.0108; lora=True
+sft_same_compute_control-s2026,2026-11-28T16:05:56.167782+00:00,sft_control,sft_same_compute_control,2026,rtx_3500_ada_12gb,measured,0.007621,0.2949,0.0,36625,steps=8; final_loss=0.0127; lora=True
