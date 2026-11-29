@@ -17,6 +17,7 @@ from scratchlm.eval import (
     evaluate_predictions_c2,
     exact_mcnemar_p,
     paired_bootstrap_ci,
+    run_all_checks,
 )
 from scratchlm.posttrain.dr_grpo import compute_dr_grpo_advantages, compute_dr_grpo_loss
 from scratchlm.posttrain.qwen3 import format_extraction_prompt
@@ -116,3 +117,15 @@ def test_bootstrap_mcnemar_and_c2_schema(tmp_path: Path) -> None:
         ob_val = arm_summary["obligation_record_f1"]
         ob_lo, ob_hi = arm_summary["obligation_record_f1_ci95"]
         assert ob_lo <= ob_val <= ob_hi
+
+
+def test_ci_mode_checks_succeed_without_local_git_exclude(tmp_path: Path) -> None:
+    (tmp_path / "contracts").mkdir(parents=True, exist_ok=True)
+    for name in ("c2_results.schema.json", "c8_evidence.schema.json"):
+        (tmp_path / "contracts" / name).write_text(
+            (Path("contracts") / name).read_text(encoding="utf-8"), encoding="utf-8"
+        )
+    (tmp_path / ".gitignore").write_text(".spec/\nCONTRACT.md\n", encoding="utf-8")
+    (tmp_path / "pyproject.toml").write_text('[project]\nname = "scratchlm"\n', encoding="utf-8")
+    ok, errs = run_all_checks(tmp_path, ci_mode=True)
+    assert ok, errs

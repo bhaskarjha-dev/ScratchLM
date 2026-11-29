@@ -24,11 +24,14 @@ FORBIDDEN_TERMS = (
 )
 
 
-def run_repo_hygiene_checks(root: Path) -> list[str]:
+def run_repo_hygiene_checks(root: Path, *, require_local_exclude: bool = True) -> list[str]:
     """Verify git exclusions, <= 200 KB file size cap, zero tiktoken/trl runtime deps, and clean text."""
     errors: list[str] = []
     gitignore = (
         (root / ".gitignore").read_text(encoding="utf-8") if (root / ".gitignore").exists() else ""
+    )
+    check_local_exclude = (
+        require_local_exclude or (root / ".spec").exists() or (root / "CONTRACT.md").exists()
     )
     exclude = (
         (root / ".git" / "info" / "exclude").read_text(encoding="utf-8")
@@ -38,7 +41,7 @@ def run_repo_hygiene_checks(root: Path) -> list[str]:
     for token in (".spec/", "CONTRACT.md"):
         if token not in gitignore:
             errors.append(f".gitignore missing exclusion '{token}'")
-        if token not in exclude:
+        if check_local_exclude and token not in exclude:
             errors.append(f".git/info/exclude missing exclusion '{token}'")
 
     # Verify pyproject.toml never pulls tiktoken or trl directly.
@@ -154,6 +157,6 @@ def run_contract_and_integrity_checks(
 def run_all_checks(root: Path, *, ci_mode: bool = False) -> tuple[bool, list[str]]:
     """Run all repository hygiene, schema, and integrity gates."""
     errors: list[str] = []
-    errors.extend(run_repo_hygiene_checks(root))
+    errors.extend(run_repo_hygiene_checks(root, require_local_exclude=not ci_mode))
     errors.extend(run_contract_and_integrity_checks(root, require_ablation_commit=not ci_mode))
     return len(errors) == 0, errors
